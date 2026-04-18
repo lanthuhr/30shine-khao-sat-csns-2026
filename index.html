@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khảo sát Chính sách Nhân sự 2026 | 30Shine Salon</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --navy: #1B3A6B;
+  --navy-light: #2a4f8a;
+  --navy-dark: #122a50;
+  --red: #8B1538;
+  --red-light: #a32a4d;
+  --bg: #f5f7fb;
+  --white: #ffffff;
+  --gray-100: #f0f2f7;
+  --gray-300: #d0d5de;
+  --gray-500: #7a8496;
+  --gray-600: #5a6578;
+  --gray-800: #2d3340;
+  --green: #10b981;
+  --shadow-sm: 0 1px 3px rgba(27,58,107,0.08);
+  --shadow-md: 0 10px 30px rgba(27,58,107,0.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--gray-800);
+  min-height: 100vh; padding: 20px 16px 60px; line-height: 1.55;
+}
+.wrap { max-width: 720px; margin: 0 auto; }
+/* HEADER */
+.logo { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--navy); text-align: center; margin-top: 8px; }
+.logo span { color: var(--navy-light); }
+.tagline { font-size: 12px; color: var(--gray-600); text-align: center; margin-bottom: 24px; letter-spacing: 1px; }
+
+/* CARD */
+.card { background: var(--white); border-radius: 14px; padding: 28px 24px; box-shadow: var(--shadow-sm), var(--shadow-md); margin-bottom: 20px; }
+h1 { font-size: 22px; color: var(--navy); margin-bottom: 12px; font-weight: 700; line-height: 1.35; }
+h2 { font-size: 17px; color: var(--navy); margin-bottom: 14px; font-weight: 700; }
+.intro-text { font-size: 14.5px; color: var(--gray-600); margin-bottom: 10px; }
+.intro-text strong { color: var(--gray-800); }
+.intro-bullets { list-style: none; margin: 14px 0; }
+.intro-bullets li { font-size: 14px; color: var(--gray-600); padding: 4px 0 4px 22px; position: relative; }
+.intro-bullets li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.time-est { display: inline-block; background: var(--gray-100); padding: 6px 12px; border-radius: 6px; font-size: 13px; color: var(--gray-600); margin-top: 8px; }
+
+/* ROLE SELECTOR */
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+@media (max-width: 520px) { .role-grid { grid-template-columns: 1fr; } }
+.role-card {
+  background: var(--white); border: 2px solid var(--gray-300); border-radius: 12px;
+  padding: 22px 18px; cursor: pointer; text-align: center; transition: all 0.2s;
+}
+.role-card:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.role-card.stylist:hover { border-color: var(--navy); }
+.role-card.skinner:hover { border-color: var(--red); }
+.role-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.role-card.stylist h3 { color: var(--navy); }
+.role-card.skinner h3 { color: var(--red); }
+.role-card p { font-size: 13px; color: var(--gray-600); }
+.role-card .arrow { margin-top: 10px; font-size: 13px; font-weight: 600; }
+.role-card.stylist .arrow { color: var(--navy); }
+.role-card.skinner .arrow { color: var(--red); }
+
+/* FORM */
+.section { padding: 8px 0 20px; display: none; }
+.section.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 15px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+.step-indicator { font-size: 12px; font-weight: 700; color: var(--gray-500); letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
+.nav-bar { display: flex; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--gray-100); }
+.nav-bar .btn { flex: 1; margin: 0; }
+.form-role-stylist .section-title { color: var(--navy); border-color: var(--navy); }
+.form-role-skinner .section-title { color: var(--red); border-color: var(--red); }
+.q { margin-bottom: 22px; }
+.q-label { font-size: 14.5px; font-weight: 600; color: var(--gray-800); margin-bottom: 10px; display: block; line-height: 1.5; }
+.q-label .req { color: #dc2626; margin-left: 2px; }
+.q-hint { font-size: 12.5px; color: var(--gray-500); font-style: italic; margin-bottom: 8px; font-weight: 400; }
+input[type="text"], textarea, select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--gray-300);
+  border-radius: 8px; font-family: inherit; font-size: 14px; background: var(--white);
+  color: var(--gray-800); transition: border-color 0.15s;
+}
+input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(27,58,107,0.1); }
+textarea { resize: vertical; min-height: 72px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; }
+.opt-list.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 520px) { .opt-list.grid-2 { grid-template-columns: 1fr; } }
+.opt-list.grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.opt-list.grid-11 { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+@media (max-width: 520px) { .opt-list.grid-11 { grid-template-columns: repeat(6, 1fr); } }
+.opt {
+  display: flex; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--gray-300);
+  border-radius: 8px; cursor: pointer; font-size: 13.5px; transition: all 0.15s; background: var(--white);
+}
+.opt:hover { border-color: var(--navy); background: #fafbfd; }
+.opt input { margin-right: 10px; margin-top: 2px; flex-shrink: 0; }
+.opt.selected { border-color: var(--navy); background: #eef2fa; }
+.opt-center { justify-content: center; padding: 10px 4px; text-align: center; font-weight: 600; }
+.opt-center input { display: none; }
+.scale-label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--gray-500); margin-top: 4px; padding: 0 4px; }
+.checkbox-note { font-size: 12px; color: var(--gray-500); margin-top: 6px; }
+
+/* BUTTON */
+.btn {
+  width: 100%; padding: 14px; background: var(--navy); color: white;
+  border: none; border-radius: 10px; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s; font-family: inherit;
+}
+.btn:hover:not(:disabled) { background: var(--navy-dark); }
+.btn:disabled { background: var(--gray-300); cursor: not-allowed; }
+.btn-secondary { background: transparent; color: var(--navy); border: 1px solid var(--gray-300); margin-top: 8px; }
+.btn-secondary:hover { background: var(--gray-100); }
+.form-role-skinner .btn { background: var(--red); }
+.form-role-skinner .btn:hover:not(:disabled) { background: var(--red-light); }
+.form-role-skinner .btn-secondary { background: transparent; color: var(--red); }
+
+/* THANKS */
+.thanks { text-align: center; padding: 40px 20px; }
+.thanks-icon { font-size: 48px; margin-bottom: 16px; }
+.thanks h2 { color: var(--green); font-size: 24px; margin-bottom: 10px; }
+.thanks p { color: var(--gray-600); font-size: 14px; line-height: 1.7; }
+
+/* UTILS */
+.hidden { display: none !important; }
+.err-msg { color: #dc2626; font-size: 13px; margin-top: 10px; padding: 8px 12px; background: #fef2f2; border-radius: 6px; }
+.footer { text-align: center; font-size: 12px; color: var(--gray-500); margin-top: 30px; }
+.progress { height: 4px; background: var(--gray-100); border-radius: 2px; margin-bottom: 20px; overflow: hidden; position: sticky; top: 0; z-index: 10; }
+.progress-fill { height: 100%; background: var(--navy); width: 0%; transition: width 0.3s; }
+.form-role-skinner .progress-fill { background: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">30<span>SHINE</span></div>
+  <div class="tagline">ĐIỂM TỰA CHO VIỆC LỚN</div>
+
+  <!-- ========== LANDING ========== -->
+  <div id="landing" class="card">
+    <h1>Khảo sát Chính sách Nhân sự 2026 — Khối Salon</h1>
+    <p class="intro-text">
+      Công ty đang lắng nghe anh em để <strong>điều chỉnh lại chính sách nhân sự</strong>
+      (thu nhập, lộ trình, ghi nhận...) cho phù hợp hơn.
+      Tiếng nói của anh em là <strong>căn cứ chính</strong> để công ty ra quyết định.
+    </p>
+    <ul class="intro-bullets">
+      <li>Trả lời <strong>thật nhất</strong> — không cần nói theo ý lãnh đạo</li>
+      <li><strong>Không đánh giá năng lực</strong> — không ai bị trừ lương vì câu trả lời</li>
+      <li>Anh em càng chia sẻ sâu, công ty càng hiểu đúng</li>
+    </ul>
+
+    <h2 style="margin-top:22px">Anh em đang làm vị trí nào?</h2>
+    <div class="role-grid">
+      <div class="role-card stylist" onclick="selectRole('Stylist')">
+        <h3>STYLIST</h3>
+        <p>~12 phút · 36 câu</p>
+        <div class="arrow">Bắt đầu →</div>
+      </div>
+      <div class="role-card skinner" onclick="selectRole('Skinner')">
+        <h3>SKINNER</h3>
+        <p>~15 phút · 45 câu</p>
+        <div class="arrow">Bắt đầu →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FORM ========== -->
+  <div id="form-wrap" class="hidden">
+    <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+    <div class="card">
+      <h1 id="form-title"></h1>
+      <p class="intro-text" id="form-subtitle"></p>
+      <div class="step-indicator" id="step-indicator"></div>
+      <form id="survey-form" onsubmit="return false"></form>
+      <div id="err-box" class="err-msg hidden"></div>
+      <div class="nav-bar">
+        <button type="button" class="btn btn-secondary" id="prev-btn" onclick="prevStep()">← Quay lại</button>
+        <button type="button" class="btn" id="next-btn" onclick="nextStep()">Tiếp theo →</button>
+        <button type="button" class="btn hidden" id="submit-btn" onclick="submitForm()">Gửi khảo sát</button>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="backToLanding()" style="margin-top:10px">Đổi vị trí</button>
+    </div>
+  </div>
+
+  <!-- ========== THANK YOU ========== -->
+  <div id="thanks" class="card hidden">
+    <div class="thanks">
+      <div class="thanks-icon">🙏</div>
+      <h2>Cảm ơn anh em!</h2>
+      <p>
+        Phản hồi của anh em đã được gửi thành công.<br>
+        Tiếng nói của anh em sẽ là <strong>căn cứ chính</strong> để Ban lãnh đạo điều chỉnh chính sách sắp tới.
+      </p>
+      <p style="margin-top:20px">— Ban lãnh đạo 30Shine —</p>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 30Shine · Nội bộ · Phản hồi ẩn danh với bộ phận quản lý trực tiếp</div>
+</div>
+
+<script>
+// ============================================================
+// !!! CẬP NHẬT URL SAU KHI DEPLOY APPS SCRIPT !!!
+// ============================================================
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwccbs6XP03MwMyaHxL63so5MA2DyEvz3sVjmmemZfzrc1nqH1wnHpxyjT0j_QZz2Xm/exec';
+
+// ============================================================
+// CONSTANTS
+// ============================================================
+const SALONS = ["10 TP","11 PKT","168 NVC","186 QT","362 NGT BN","4 LQD BN","145 THT","190 HB","312 LVS","575 AC","708 LTT","730 TL10","8 CVL","927 HG","99 TSN","290 QT TH","304 NT TH","58 NVC NA","595 BT TH","68 LN NA","80 TP TH","103 TN","1146 KVC","1371 PVT","255 NAN","29 HB","36 N1 BD","401/1 NDT","451 PVT","80 PL BD","148 TD","173 TN","202 DC","264 LLQ","346 KT","363 LNQ TN","39 HBT","50BT4 NPC LD","1180 QT","12 LDT","32 NAT","483 TN","76 PVH","113 THD AG","186 DTH","236 DBT","237 NTT","25 TD","341 XVNT","420 HTP","7 DTP LA","109 TQH","116 TK","382 NT","55A NVL","62 LH","65 CD","90 NH"];
+const LIKERT = ["1","2","3","4","5"];
+const LIKERT_NA = ["1","2","3","4","5","N/A"];
+const NPS = ["0","1","2","3","4","5","6","7","8","9","10"];
+
+// ============================================================
+// FORM CONFIG — SKINNER (45 câu, 12 phần)
+// ============================================================
+const FORM_SKINNER = {
+  role: "Skinner", title: "Khảo sát CSNS — Skinner", time: "~15 phút",
+  sections: [
+    { id:"A", title:"Phần 1 — Thông tin cơ bản", qs:[
+      {id:"A0",t:"text",l:"Họ và tên",req:1},
+      {id:"A1",t:"text",l:"Mã nhân viên (ID)",req:1},
+      {id:"A2",t:"dropdown",l:"Salon đang làm",req:1,opts:SALONS},
+      {id:"A3",t:"radio",l:"Bậc hiện tại",req:1,opts:["Dưới 1","1","2","3","4"],cols:2},
+      {id:"A4",t:"radio",l:"Thâm niên tại 30Shine",req:1,opts:["<6 tháng","6-12 tháng","1-2 năm","2-3 năm","3-5 năm",">5 năm"],cols:2},
+      {id:"A5",t:"radio",l:"Tình trạng gia đình",req:1,opts:["Độc thân","Có gia đình chưa con","Có con nhỏ","Chăm người thân lớn tuổi","Khác"]},
+    ]},
+    { id:"B", title:"Phần 2 — Cảm nhận tổng thể", qs:[
+      {id:"B1",t:"radio",l:"Thu nhập trung bình 3 tháng gần nhất",req:1,opts:["<6tr","6-8tr","8-10tr","10-13tr","13-15tr","15-18tr",">18tr"],cols:2},
+      {id:"B2",t:"likert",l:"Thu nhập hiện tại có xứng đáng với công sức anh em bỏ ra không?",req:1,hint:"1 = rất không xứng, 5 = rất xứng đáng"},
+      {id:"B3",t:"nps",l:"Thang 0-10, anh em có giới thiệu 30Shine cho bạn bè vào làm Skinner không?",req:1,hint:"0 = chắc chắn không, 10 = chắc chắn có"},
+    ]},
+    { id:"C", title:"Phần 3 — Cơ chế lương", qs:[
+      {id:"C1",t:"radio",l:"Chênh lệch tip giữa bậc 1 và bậc 2 (VD 20k vs 24k cho cùng combo) có xứng đáng với nỗ lực lên bậc không?",req:1,opts:["Rất xứng đáng","Khá xứng đáng","Bình thường","Chênh quá ít — không có động lực lên bậc","Không biết gap bậc là bao nhiêu"]},
+      {id:"C2",t:"radio",l:"Anh em có cảm giác bị ảnh hưởng thu nhập khi khách chê do lỗi của Stylist (khách chê kiểu tóc → bill đánh giá thấp → Skinner cũng mất tiền) không?",req:1,opts:["Thường xuyên — rất bất công","Thỉnh thoảng","Hiếm khi","Không bao giờ"]},
+      {id:"C3",t:"radio",l:"Về cơ chế tăng ca (tính từ khách thứ 10 với salon đông, thứ 7 với salon ít)",req:1,opts:["Biết rõ và thấy công bằng","Biết nhưng thấy không công bằng (đặc biệt khi làm gói dài)","Chỉ biết ngưỡng 10, không biết có ngưỡng 7","Không biết gì về cơ chế này"]},
+      {id:"C4",t:"checkbox",l:"Trong cơ chế lương, điểm nào anh em thấy BẤT HỢP LÝ nhất?",req:1,hint:"Có thể chọn 1 hoặc nhiều đáp án",opts:["Gap bậc 1-2 quá ít","Tip gói 70k vs 100k chênh quá nhỏ (3-4k)","Tăng ca khách thứ 10 bất lợi với gói dài","Rating Stylist ảnh hưởng Skinner","Thưởng Tết/lễ bị bỏ","\"Trừ bách\" (trừ thưởng khi ĐHL thấp) gắt quá","Không có điểm nào bất hợp lý"]},
+      {id:"C5",t:"textarea",l:"Chia sẻ thêm về cơ chế lương — anh em muốn điều chỉnh gì cụ thể?"},
+    ]},
+    { id:"D", title:"Phần 4 — Lộ trình & Phát triển", qs:[
+      {id:"D1",t:"likert",l:"Anh em có biết rõ cơ chế lên bậc dành cho Skinner không?",req:1,hint:"1 = không biết gì, 5 = biết rõ"},
+      {id:"D2",t:"radio",l:"Từ lúc vào 30Shine, đã có ai (SM, trainer, đồng nghiệp) ngồi chia sẻ với anh em về con đường phát triển của Skinner chưa?",req:1,opts:["Có, nhiều lần — được hướng dẫn","Có, 1-2 lần","Rất ít","Chưa bao giờ"]},
+      {id:"D3",t:"radio",l:"Nếu 30Shine có lộ trình rõ ràng (bậc cụ thể + thu nhập tương xứng + cơ hội trainer/quản lý), anh em có gắn bó lâu hơn không?",req:1,opts:["Chắc chắn gắn bó lâu hơn","Khả năng cao","Có thể","Khó nói","Không — tôi có kế hoạch riêng"]},
+      {id:"D4",t:"radio",l:"Trong 3 năm tới, anh em hình dung mình sẽ",req:1,opts:["Vẫn làm Skinner, lên bậc cao","Chuyển sang trainer/đào tạo tại 30Shine","Chuyển vị trí khác tại 30Shine (lễ tân, CSKH...)","Mở spa/tiệm riêng","Sang salon/spa khác","Chuyển nghề","Chưa biết"]},
+    ]},
+    { id:"E", title:"Phần 5 — Môi trường & Đồng đội", qs:[
+      {id:"E1",t:"radio",l:"Quan hệ với đồng nghiệp trong salon (cả Skinner + Stylist)",req:1,opts:["Như gia đình, gắn bó","Khá tốt, vui vẻ","Bình thường — mạnh ai nấy làm","Có xung đột nhẹ","Có xung đột nghiêm trọng"]},
+      {id:"E2",t:"radio",l:"Đã từng có đồng nghiệp khuyên anh em nghỉ việc chưa?",req:1,opts:["Chưa bao giờ","1-2 lần","Nhiều lần","Thường xuyên"],cols:2},
+      {id:"E3",t:"radio",l:"Nếu nhiều đồng nghiệp nghỉ cùng lúc (VD 3-5 người/salon), anh em có bị ảnh hưởng tâm lý không?",req:1,opts:["Rất ảnh hưởng — có thể sẽ nghỉ theo","Có ảnh hưởng","Ít ảnh hưởng","Không ảnh hưởng"]},
+      {id:"E4",t:"textarea",l:"Chia sẻ thêm về môi trường/đồng đội"},
+    ]},
+    { id:"F", title:"Phần 6 — Quản lý trực tiếp (SM)", qs:[
+      {id:"F1",t:"likert",l:"Đánh giá SM hiện tại về mức độ lắng nghe anh em",req:1,hint:"1 = không bao giờ lắng nghe, 5 = luôn lắng nghe"},
+      {id:"F2",t:"likert",l:"SM có linh hoạt khi anh em xin nghỉ phép/bệnh không?",req:1,hint:"1 = rất cứng nhắc, 5 = rất linh hoạt"},
+      {id:"F3",t:"likert",l:"Khi anh em gặp khách khó tính, sự cố với khách, SM có an ủi/hỗ trợ anh em không?",req:1,hint:"1 = không bao giờ, 5 = luôn luôn"},
+      {id:"F4",t:"radio",l:"Nếu SM hiện tại nghỉ việc, anh em sẽ",req:1,opts:["Vẫn làm bình thường — SM không phải yếu tố giữ tôi","Làm thử với SM mới, đánh giá sau","Có khả năng sẽ nghỉ theo nếu SM mới không phù hợp","Chắc chắn nghỉ theo — SM là lý do chính tôi ở lại"]},
+      {id:"F5",t:"textarea",l:"Chia sẻ thêm về SM — anh em muốn SM thay đổi/cải thiện gì?"},
+    ]},
+    { id:"G", title:"Phần 7 — Điều kiện làm việc", qs:[
+      {id:"G1",t:"radio",l:"Giờ làm trung bình MỘT NGÀY",req:1,opts:["<8 tiếng","8-10 tiếng","10-12 tiếng","12-14 tiếng",">14 tiếng"]},
+      {id:"G2",t:"radio",l:"Anh em có giờ ăn trưa đàng hoàng không?",req:1,opts:["Có, hơn 30 phút","Có, khoảng 15-30 phút vội vàng","Không ổn định, tùy ngày","Thường không có giờ ăn đàng hoàng"]},
+      {id:"G3",t:"radio",l:"Anh em có bị điều đi hỗ trợ salon khác không?",req:1,opts:["Không bao giờ","Hiếm khi","Thỉnh thoảng (1-2 lần/tháng)","Thường xuyên (hàng tuần)"],cols:2},
+      {id:"G4",t:"radio",l:"Với anh em có gia đình/con nhỏ/chăm người thân: công việc tại 30Shine có phù hợp không?",req:1,opts:["Rất phù hợp","Khá phù hợp","Tạm được","Chưa phù hợp — đặc biệt ca tối + nghỉ cuối tuần","Rất khó — đang cân nhắc thay đổi","Không áp dụng (độc thân)"]},
+    ]},
+    { id:"H", title:"Phần 8 — Trừ thưởng Chất lượng Dịch vụ", qs:[
+      {id:"H1",t:"radio",l:"Trong 3 tháng gần nhất, anh em bị trừ thưởng CLDV/tag lỗi bao nhiêu lần?",req:1,opts:["0 lần","1-3 lần","4-6 lần","7-10 lần",">10 lần"]},
+      {id:"H2",t:"radio",l:"Tổng số tiền bị trừ do trừ thưởng CLDV trong 3 tháng gần nhất",req:1,opts:["0đ","<300k","300k-1tr","1-2tr","2-3tr",">3tr"],cols:2},
+      {id:"H3",t:"likertna",l:"Anh em thấy các lỗi mình bị trừ thưởng có đúng không?",req:1,hint:"1 = hầu hết oan, 5 = hầu hết đúng, N/A = chưa bị trừ"},
+      {id:"H4",t:"radio",l:"Về cơ chế 12h kiến nghị",req:1,opts:["Biết rõ, đã dùng, được giải quyết","Biết nhưng kiến nghị không có tác dụng","Biết nhưng ngại dùng","Không biết có cơ chế này"]},
+      {id:"H5",t:"radio",l:"Trừ thưởng CLDV có ảnh hưởng đến ý định nghỉ việc của anh em không?",req:1,opts:["Là lý do chính đang nghĩ đến chuyện nghỉ","Là một trong các lý do","Không phải lý do chính","Không ảnh hưởng"]},
+      {id:"H6",t:"textarea",l:"Chia sẻ thêm về trừ thưởng CLDV — câu chuyện cụ thể, đề xuất thay đổi?"},
+    ]},
+    { id:"I", title:"Phần 9 — Ghi nhận khi làm tốt", qs:[
+      {id:"I1",t:"likert",l:"Khi anh em làm tốt (khách hài lòng, khách khen), mức độ được ghi nhận",req:1,hint:"1 = gần như không có, 5 = thường xuyên, nhiều hình thức"},
+      {id:"I2",t:"checkbox",l:"Hình thức ghi nhận anh em mong muốn nhất",req:1,max:3,hint:"Tối đa 3 lựa chọn",opts:["Tiền thưởng cụ thể","Tăng tip/tăng bậc","Tuyên dương trước đồng nghiệp","SM khen riêng, động viên","Đăng fanpage/mạng xã hội công ty","Được chọn ca làm/salon tốt hơn","Đào tạo thêm kỹ thuật mới","Khác"]},
+    ]},
+    { id:"J", title:"Phần 10 — Hiểu chính sách", qs:[
+      {id:"J1",t:"checkbox",l:"Anh em hiểu rõ đầy đủ các cơ chế nào sau đây?",hint:"Chỉ tick những mục thực sự hiểu",opts:["Cơ chế lương theo ĐHL","6 điều cấm & mức trừ thưởng CLDV","Điều kiện lên bậc Skinner","Cơ chế 12h kiến nghị","Tăng ca (ngưỡng 10 vs 7 khách)","Tip sản phẩm, thưởng khách book"]},
+    ]},
+    { id:"K", title:"Phần 11 — Ý định tương lai", qs:[
+      {id:"K1",t:"radio",l:"Ý định nghỉ việc trong 6 tháng tới",req:1,opts:["Chắc chắn nghỉ (đã có kế hoạch)","Có nghĩ đến, chưa quyết","Ít nghĩ đến","Không có ý định"]},
+      {id:"K2",t:"checkbox",l:"Nếu có ý định nghỉ, lý do chính",max:3,hint:"Tối đa 3 lựa chọn (bỏ qua nếu không có ý định nghỉ)",opts:["Thu nhập thấp","Gap bậc quá ít — không động lực lên","Trừ thưởng CLDV/trừ thưởng oan nhiều","Giờ làm quá dài, không có giờ ăn trưa","Ca tối không phù hợp gia đình","SM cứng nhắc, không lắng nghe","Không thích đồng đội","Không được ghi nhận khi làm tốt","Rating khách bất công","Bị điều đi hỗ trợ nhiều","Lý do gia đình (chăm con, lấy chồng...)","Muốn sang spa/salon lương cao hơn","Khác"]},
+    ]},
+    { id:"L", title:"Phần 12 — Tiếng nói của anh em", qs:[
+      {id:"L1",t:"textarea",l:"Nếu 30Shine chỉ có thể thay đổi 1 thứ duy nhất để giữ anh em ở lại lâu dài — đó là gì?"},
+      {id:"L2",t:"textarea",l:"Nếu được gặp CEO 5 phút, anh em sẽ nói gì về công việc Skinner tại 30Shine?"},
+      {id:"L3",t:"textarea",l:"Một điều anh em rất muốn nói nhưng chưa có chỗ nào hỏi — xin chia sẻ ở đây"},
+    ]},
+  ]
+};
+
+// ============================================================
+// FORM CONFIG — STYLIST (36 câu, 10 phần)
+// ============================================================
+const FORM_STYLIST = {
+  role: "Stylist", title: "Khảo sát CSNS — Stylist", time: "~12 phút",
+  sections: [
+    { id:"A", title:"Phần 1 — Thông tin cơ bản", qs:[
+      {id:"A0",t:"text",l:"Họ và tên",req:1},
+      {id:"A1",t:"text",l:"Mã nhân viên (ID)",req:1},
+      {id:"A2",t:"dropdown",l:"Salon đang làm",req:1,opts:SALONS},
+      {id:"A3",t:"radio",l:"Bậc hiện tại",req:1,opts:["Dưới 1","1","2","3","4"],cols:2},
+      {id:"A4",t:"radio",l:"Thâm niên tại 30Shine",req:1,opts:["<1 năm","1-2 năm","2-3 năm","3-5 năm",">5 năm"]},
+    ]},
+    { id:"B", title:"Phần 2 — Cảm nhận tổng thể", qs:[
+      {id:"B1",t:"radio",l:"Thu nhập trung bình 3 tháng gần nhất",req:1,opts:["<10tr","10-15tr","15-20tr","20-25tr","25-30tr",">30tr"],cols:2},
+      {id:"B2",t:"likert",l:"Thu nhập hiện tại có xứng đáng với công sức anh em bỏ ra không?",req:1,hint:"1 = rất không xứng, 5 = rất xứng đáng"},
+      {id:"B3",t:"nps",l:"Thang 0-10, anh em có giới thiệu 30Shine cho bạn bè vào làm Stylist không?",req:1,hint:"0 = chắc chắn không, 10 = chắc chắn có"},
+    ]},
+    { id:"C", title:"Phần 3 — Cơ chế lương", qs:[
+      {id:"C1",t:"checkbox",l:"Trong cơ chế lương hiện tại, điểm nào anh em thấy BẤT HỢP LÝ nhất?",req:1,hint:"Có thể chọn 1 hoặc nhiều đáp án",opts:["Cách tính tăng ca (ngưỡng 10 khách/7 khách theo salon)","\"Trừ bách\" (trừ thưởng khi ĐHL thấp) gắt quá","Lên SM thu nhập giảm (mất lương cứng)","Bảo hành truy thu từ Stylist cũ","Bao lương không rõ điều kiện","Tip khách book quá thấp (10k/khách)","Cách tính ĐHL (sao/đánh giá) chưa công bằng","Không có điểm nào bất hợp lý"]},
+      {id:"C2",t:"textarea",l:"Chia sẻ thêm về cơ chế lương — anh em muốn điều chỉnh gì cụ thể?"},
+    ]},
+    { id:"D", title:"Phần 4 — Lộ trình & Phát triển", qs:[
+      {id:"D1",t:"likert",l:"Anh em có biết rõ cần đạt gì để lên bậc tiếp theo không?",req:1,hint:"1 = không biết gì, 5 = biết rõ từng chi tiết"},
+      {id:"D2",t:"radio",l:"Anh em cảm thấy mình đã đủ điều kiện lên bậc tiếp theo chưa?",req:1,opts:["Đã đủ từ lâu nhưng chưa được xét lên","Đã đủ gần đây, đang chờ","Sắp đủ","Còn khoảng cách","Không biết/không quan tâm"]},
+      {id:"D3",t:"likert",l:"Anh em thấy việc xét lên bậc hiện nay có công bằng không?",req:1,hint:"1 = rất không công bằng, 5 = rất công bằng"},
+      {id:"D4",t:"radio",l:"Trong 3 năm tới, anh em hình dung mình sẽ",req:1,opts:["Vẫn ở 30Shine, lên bậc cao hơn","Vẫn ở 30Shine, làm Quản lý/Đào tạo","Ra ngoài mở tiệm riêng","Sang salon/chuỗi khác","Chuyển nghề","Chưa nghĩ tới"]},
+      {id:"D5",t:"likert",l:"Nếu 30Shine có mô hình đối tác nội bộ (anh em góp vốn vào salon, chia lợi nhuận, giữ thương hiệu + hệ thống + khách), mức độ quan tâm của anh em",req:1,hint:"1 = không quan tâm, 5 = rất quan tâm"},
+      {id:"D6",t:"textarea",l:"Chia sẻ thêm về lộ trình — anh em muốn gì ở hệ thống thăng tiến?"},
+    ]},
+    { id:"E", title:"Phần 5 — Môi trường & SM", qs:[
+      {id:"E1",t:"radio",l:"Anh em có tự hào khi nói mình làm ở 30Shine không?",req:1,opts:["Rất tự hào","Khá tự hào","Bình thường","Không tự hào"],cols:2},
+      {id:"E2",t:"likert",l:"Đánh giá SM hiện tại về mức độ lắng nghe và hỗ trợ anh em",req:1,hint:"1 = rất kém, 5 = rất tốt"},
+      {id:"E3",t:"radio",l:"Nếu SM hiện tại nghỉ việc, anh em sẽ",req:1,opts:["Vẫn làm bình thường — SM không phải yếu tố giữ tôi","Làm thử với SM mới, đánh giá sau","Cân nhắc nghỉ nếu SM mới không phù hợp","Nghỉ theo SM ngay"]},
+      {id:"E4",t:"textarea",l:"Chia sẻ thêm về môi trường/SM — điểm tốt nhất & điểm cần cải thiện?"},
+    ]},
+    { id:"F", title:"Phần 6 — Điều kiện làm việc & Trừ thưởng CLDV", qs:[
+      {id:"F1",t:"radio",l:"Giờ làm trung bình MỘT NGÀY (cả chuẩn bị + báo cáo)",req:1,opts:["<8 tiếng","8-10 tiếng","10-12 tiếng","12-14 tiếng",">14 tiếng"]},
+      {id:"F2",t:"radio",l:"Trong ngày đi làm, anh em có đủ thời gian làm kỹ cho từng khách không, hay phải cắt nhanh để kịp khách tiếp theo?",req:1,opts:["Luôn đủ thời gian, làm kỹ thoải mái","Thường đủ, đôi khi phải vội","Thỉnh thoảng phải làm nhanh","Thường xuyên phải làm nhanh, khó làm kỹ","Luôn phải làm nhanh — gần như không làm kỹ được"]},
+      {id:"F3",t:"radio",l:"Trong 3 tháng gần nhất, anh em bị trừ thưởng CLDV/tag lỗi bao nhiêu lần?",req:1,opts:["0 lần","1-3 lần","4-6 lần","7-10 lần",">10 lần"]},
+      {id:"F4",t:"likertna",l:"Anh em thấy các lỗi mình bị trừ thưởng có đúng không?",req:1,hint:"1 = hầu hết oan, 5 = hầu hết đúng, N/A = chưa bị trừ"},
+      {id:"F5",t:"radio",l:"Về cơ chế 12h kiến nghị (khi bị tag lỗi nội bộ, có 12h để phản hồi)",req:1,opts:["Biết rõ, đã dùng, được giải quyết","Biết nhưng kiến nghị không có tác dụng","Biết nhưng chưa dùng","Không biết có cơ chế này"]},
+      {id:"F6",t:"textarea",l:"Chia sẻ thêm về điều kiện làm việc/trừ thưởng CLDV — anh em muốn thay đổi gì?"},
+    ]},
+    { id:"G", title:"Phần 7 — Ghi nhận khi làm tốt", qs:[
+      {id:"G1",t:"likert",l:"Khi anh em làm tốt (khách hài lòng, đạt top...), mức độ được ghi nhận",req:1,hint:"1 = gần như không có, 5 = thường xuyên, nhiều hình thức"},
+      {id:"G2",t:"radio",l:"Với bằng khen/vinh danh đã nhận (nếu có), nó có dẫn đến cơ hội thực tế (thăng bậc, tăng lương, vị trí tốt hơn) không?",req:1,opts:["Có, rõ ràng","Có nhưng không rõ ràng","Không — chỉ là hình thức","Chưa nhận bằng khen nào"]},
+      {id:"G3",t:"checkbox",l:"Hình thức ghi nhận anh em mong muốn nhất",req:1,max:3,hint:"Tối đa 3 lựa chọn",opts:["Tiền thưởng cụ thể","Cơ hội thăng bậc nhanh","Đào tạo cao hơn (chuyên gia, ra nước ngoài)","Tuyên dương công khai toàn hệ thống","Cơ hội làm đối tác nội bộ","Được chọn salon/ca làm tốt hơn","Vị trí mentor cho người mới","Khác"]},
+    ]},
+    { id:"H", title:"Phần 8 — Hiểu chính sách & Đào tạo", qs:[
+      {id:"H1",t:"checkbox",l:"Anh em hiểu rõ đầy đủ các cơ chế nào sau đây?",hint:"Chỉ tick những mục thực sự hiểu",opts:["Cơ chế lương theo ĐHL","6 điều cấm & mức trừ thưởng CLDV","Điều kiện lên bậc tiếp theo","Cơ chế 12h kiến nghị","Thưởng khách book, tip sản phẩm","Cách tính tăng ca (10 vs 7 khách)"]},
+      {id:"H2",t:"radio",l:"Anh em có cảm thấy dùng hết kỹ năng đã đào tạo trong công việc hàng ngày không?",req:1,opts:["Dùng hết","Dùng phần lớn","Dùng khoảng 50%","Dùng ít — bị ép số nên không có thời gian làm kỹ","Gần như không dùng"]},
+    ]},
+    { id:"I", title:"Phần 9 — Ý định tương lai", qs:[
+      {id:"I1",t:"radio",l:"Ý định nghỉ việc trong 6 tháng tới",req:1,opts:["Chắc chắn nghỉ (đã có kế hoạch)","Có nghĩ đến, chưa quyết","Ít nghĩ đến","Không có ý định"]},
+      {id:"I2",t:"checkbox",l:"Nếu có ý định nghỉ, lý do chính",max:3,hint:"Tối đa 3 lựa chọn (bỏ qua nếu không có ý định nghỉ)",opts:["Thu nhập thấp so với công sức","Không thấy cơ hội thăng tiến (bị kẹt bậc)","Ép số / cơ chế ép nhanh không làm kỹ được","Trừ thưởng CLDV bất công nhiều","Giờ làm quá dài","Không thích SM","Muốn ra ngoài mở tiệm","Lý do gia đình","Không được ghi nhận khi làm tốt","Khác"]},
+    ]},
+    { id:"J", title:"Phần 10 — Tiếng nói của anh em", qs:[
+      {id:"J1",t:"textarea",l:"Nếu 30Shine chỉ có thể thay đổi 1 thứ duy nhất để giữ anh em ở lại lâu dài — đó là gì?"},
+      {id:"J2",t:"textarea",l:"Nếu được gặp CEO 5 phút, anh em sẽ nói gì về công việc Stylist tại 30Shine?"},
+      {id:"J3",t:"textarea",l:"Một điều anh em rất muốn nói nhưng chưa có chỗ nào hỏi — xin chia sẻ ở đây"},
+    ]},
+  ]
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let currentRole = null;
+let currentConfig = null;
+let currentStep = 0;
+
+// ============================================================
+// RENDER
+// ============================================================
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderQuestion(q) {
+  const reqMark = q.req ? '<span class="req">*</span>' : '';
+  const hint = q.hint ? `<div class="q-hint">${escapeHtml(q.hint)}</div>` : '';
+  let input = '';
+
+  if (q.t === 'text') {
+    input = `<input type="text" name="${q.id}" ${q.req ? 'required' : ''}>`;
+  }
+  else if (q.t === 'textarea') {
+    input = `<textarea name="${q.id}" rows="3" ${q.req ? 'required' : ''}></textarea>`;
+  }
+  else if (q.t === 'dropdown') {
+    const opts = q.opts.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    input = `<select name="${q.id}" ${q.req ? 'required' : ''}><option value="">— Chọn —</option>${opts}</select>`;
+  }
+  else if (q.t === 'radio') {
+    const cols = q.cols === 2 ? ' grid-2' : '';
+    input = `<div class="opt-list${cols}">${q.opts.map((o,i) => `
+      <label class="opt"><input type="radio" name="${q.id}" value="${escapeHtml(o)}" ${q.req ? 'required' : ''}><span>${escapeHtml(o)}</span></label>
+    `).join('')}</div>`;
+  }
+  else if (q.t === 'checkbox') {
+    const maxAttr = q.max ? `data-max="${q.max}"` : '';
+    input = `<div class="opt-list" ${maxAttr} data-checkbox-group="${q.id}">${q.opts.map(o => `
+      <label class="opt"><input type="checkbox" name="${q.id}" value="${escapeHtml(o)}" onchange="onCheckboxChange(this)"><span>${escapeHtml(o)}</span></label>
+    `).join('')}</div>`;
+  }
+  else if (q.t === 'likert') {
+    input = `<div class="opt-list grid-6">${LIKERT.map(v => `
+      <label class="opt opt-center"><input type="radio" name="${q.id}" value="${v}" ${q.req ? 'required' : ''}>${v}</label>
+    `).join('')}</div><div class="scale-label"><span>Không / Rất không</span><span>Rất / Luôn luôn</span></div>`;
+  }
+  else if (q.t === 'likertna') {
+    input = `<div class="opt-list grid-6">${LIKERT_NA.map(v => `
+      <label class="opt opt-center"><input type="radio" name="${q.id}" value="${v}" ${q.req ? 'required' : ''}>${v}</label>
+    `).join('')}</div>`;
+  }
+  else if (q.t === 'nps') {
+    input = `<div class="opt-list grid-11">${NPS.map(v => `
+      <label class="opt opt-center"><input type="radio" name="${q.id}" value="${v}" ${q.req ? 'required' : ''}>${v}</label>
+    `).join('')}</div><div class="scale-label"><span>0 — Chắc chắn không</span><span>10 — Chắc chắn có</span></div>`;
+  }
+
+  return `<div class="q" data-qid="${q.id}">
+    <label class="q-label">${escapeHtml(q.l)} ${reqMark}</label>
+    ${hint}
+    ${input}
+  </div>`;
+}
+
+function renderForm(config) {
+  const html = config.sections.map((s, i) => `
+    <div class="section" data-section-idx="${i}">
+      <div class="section-title">${escapeHtml(s.title)}</div>
+      ${s.qs.map(renderQuestion).join('')}
+    </div>
+  `).join('');
+  document.getElementById('survey-form').innerHTML = html;
+}
+
+// ============================================================
+// INTERACTION
+// ============================================================
+function selectRole(role) {
+  currentRole = role;
+  currentConfig = (role === 'Skinner') ? FORM_SKINNER : FORM_STYLIST;
+
+  document.getElementById('landing').classList.add('hidden');
+  document.getElementById('form-wrap').classList.remove('hidden');
+  document.getElementById('form-wrap').classList.remove('form-role-skinner', 'form-role-stylist');
+  document.getElementById('form-wrap').classList.add('form-role-' + role.toLowerCase());
+
+  document.getElementById('form-title').textContent = currentConfig.title;
+  document.getElementById('form-subtitle').textContent = 'Thời gian: ' + currentConfig.time + '. Cảm ơn anh em đã dành thời gian.';
+
+  renderForm(currentConfig);
+  setupProgressTracking();
+  currentStep = 0;
+  showStep(0);
+  window.scrollTo(0, 0);
+}
+
+function showStep(idx) {
+  const sections = document.querySelectorAll('#survey-form .section');
+  sections.forEach(s => s.classList.remove('active'));
+  if (sections[idx]) sections[idx].classList.add('active');
+
+  const total = currentConfig.sections.length;
+  document.getElementById('step-indicator').textContent = `Bước ${idx + 1} / ${total}`;
+
+  document.getElementById('prev-btn').style.display = idx === 0 ? 'none' : 'block';
+  const isLast = idx === total - 1;
+  document.getElementById('next-btn').classList.toggle('hidden', isLast);
+  document.getElementById('submit-btn').classList.toggle('hidden', !isLast);
+
+  document.getElementById('err-box').classList.add('hidden');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateCurrentStep() {
+  const section = currentConfig.sections[currentStep];
+  const errors = [];
+  section.qs.forEach(q => {
+    if (!q.req) return;
+    const val = collectQuestionValue(q);
+    if (val === '' || val === null || (Array.isArray(val) && val.length === 0)) {
+      errors.push(q);
+    }
+  });
+  return errors;
+}
+
+function nextStep() {
+  const errors = validateCurrentStep();
+  if (errors.length) {
+    showError(`Còn ${errors.length} câu bắt buộc trong phần này chưa trả lời. Vui lòng điền đầy đủ trước khi sang phần tiếp.`);
+    const firstEl = document.querySelector(`[data-qid="${errors[0].id}"]`);
+    if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (currentStep < currentConfig.sections.length - 1) {
+    currentStep++;
+    showStep(currentStep);
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    showStep(currentStep);
+  }
+}
+
+function backToLanding() {
+  if (!confirm('Quay lại sẽ mất dữ liệu đã điền. Anh em chắc chứ?')) return;
+  document.getElementById('form-wrap').classList.add('hidden');
+  document.getElementById('landing').classList.remove('hidden');
+  document.getElementById('survey-form').innerHTML = '';
+  document.getElementById('err-box').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+function onCheckboxChange(cb) {
+  const group = cb.closest('[data-checkbox-group]');
+  const max = parseInt(group.dataset.max || '999');
+  const checked = group.querySelectorAll('input[type="checkbox"]:checked').length;
+  if (checked > max) {
+    cb.checked = false;
+    alert(`Tối đa ${max} lựa chọn cho câu này.`);
+  }
+  updateProgress();
+}
+
+function setupProgressTracking() {
+  document.querySelectorAll('#survey-form input, #survey-form textarea, #survey-form select').forEach(el => {
+    el.addEventListener('change', updateProgress);
+    el.addEventListener('input', updateProgress);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = currentConfig.sections.reduce((sum, s) => sum + s.qs.length, 0);
+  let answered = 0;
+  currentConfig.sections.forEach(s => s.qs.forEach(q => {
+    const val = collectQuestionValue(q);
+    if (val !== '' && val !== null && (!Array.isArray(val) || val.length > 0)) answered++;
+  }));
+  const pct = Math.round(answered / total * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function collectQuestionValue(q) {
+  const els = document.querySelectorAll(`[name="${q.id}"]`);
+  if (!els.length) return '';
+  if (q.t === 'checkbox') {
+    return Array.from(els).filter(e => e.checked).map(e => e.value);
+  }
+  if (q.t === 'radio' || q.t === 'likert' || q.t === 'likertna' || q.t === 'nps') {
+    const sel = Array.from(els).find(e => e.checked);
+    return sel ? sel.value : '';
+  }
+  return els[0].value.trim();
+}
+
+function collectFormData() {
+  const data = { role: currentRole, timestamp: new Date().toISOString() };
+  currentConfig.sections.forEach(s => s.qs.forEach(q => {
+    data[q.id] = collectQuestionValue(q);
+  }));
+  return data;
+}
+
+function validateForm() {
+  const errors = [];
+  currentConfig.sections.forEach(s => s.qs.forEach(q => {
+    if (!q.req) return;
+    const val = collectQuestionValue(q);
+    if (val === '' || val === null || (Array.isArray(val) && val.length === 0)) {
+      errors.push(`${q.id}: ${q.l}`);
+    }
+  }));
+  return errors;
+}
+
+function showError(msg) {
+  const box = document.getElementById('err-box');
+  box.textContent = msg;
+  box.classList.remove('hidden');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function submitForm() {
+  const errors = validateForm();
+  if (errors.length) {
+    showError(`Còn ${errors.length} câu bắt buộc chưa trả lời: ${errors.slice(0, 3).map(e => e.split(':')[0]).join(', ')}${errors.length > 3 ? '...' : ''}`);
+    // Scroll to first missing question
+    const firstId = errors[0].split(':')[0];
+    const el = document.querySelector(`[data-qid="${firstId}"]`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  if (!GOOGLE_SCRIPT_URL) {
+    showError('GOOGLE_SCRIPT_URL chưa được cấu hình. Liên hệ HR.');
+    return;
+  }
+
+  const data = collectFormData();
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Đang gửi...';
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data)
+  })
+    .then(() => {
+      document.getElementById('form-wrap').classList.add('hidden');
+      document.getElementById('thanks').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    })
+    .catch(err => {
+      btn.disabled = false;
+      btn.textContent = 'Gửi khảo sát';
+      showError('Gửi thất bại: ' + err.message + '. Thử lại sau.');
+    });
+}
+
+// Highlight selected radio
+document.addEventListener('change', (e) => {
+  if (e.target.type === 'radio') {
+    const name = e.target.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
+      el.closest('.opt')?.classList.toggle('selected', el.checked);
+    });
+  } else if (e.target.type === 'checkbox') {
+    e.target.closest('.opt')?.classList.toggle('selected', e.target.checked);
+  }
+});
+</script>
+</body>
+</html>
